@@ -9,8 +9,12 @@ each, totals can exceed 2**63), never floats.
 
 import os
 
-IN_DIR = os.environ.get("MST_INPUT_DIR", "/input")
-OUT_DIR = os.environ.get("MST_OUTPUT_DIR", "/output")
+# Input/output locations. The make.fun harness mounts the case input at /input
+# and expects the answer at /output (docker driver / server). Under the
+# process driver those mounts are passed as MAKEFUN_INPUT_DIR /
+# MAKEFUN_OUTPUT_DIR environment variables instead, so honour them first.
+IN_DIR = os.environ.get("MAKEFUN_INPUT_DIR") or os.environ.get("MST_INPUT_DIR", "/input")
+OUT_DIR = os.environ.get("MAKEFUN_OUTPUT_DIR") or os.environ.get("MST_OUTPUT_DIR", "/output")
 
 
 def main():
